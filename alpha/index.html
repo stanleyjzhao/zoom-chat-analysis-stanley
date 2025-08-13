@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-86272311-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-86272311-1');
+    </script>
+
+    <meta charset="utf-8">
+    <!-- <meta name = "robots" content="noindex"> -->
+    <title>Zoom chat log analysis</title>
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <style>
+        html {
+            width: 100%;
+            
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #141414;
+            margin: 20px 20px 0px 20px;
+        }
+
+        .content {
+            /* 
+                Calculations: VH(100%) - BM(30px) - FH(50px) - FP(20px)
+                - View height: 100vh
+                - body margins (top + bottom): 30px (20px + 10px) 
+                - footer height: 50px
+                - footer top-padding: 20px
+            */ 
+            min-height: calc(100vh - 100px);
+        }
+
+        .footer {
+            padding-top: 20px;
+            height: 50px;
+        }
+
+        a {
+            color: #337ab7;
+            text-decoration: none;
+        }
+
+        p {
+            width: 75%;
+        }
+
+        input[type=radio] {
+            display: inline-block;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            padding-left: 40px;
+        }
+
+        input[type=checkbox] {
+            cursor: pointer;
+        }
+
+        .image {
+            position: relative;
+        }
+    
+        .image:hover:after {
+            position: absolute;
+            content: attr(title);
+            display: inline-block;
+            left: 0px;
+            top: 0px;
+            padding: 5px;
+            background-color: white;
+            color: black;
+            white-space: pre-line;
+        }
+
+        /* Tooltip styles for participation parameters */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 1px dotted #999;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            opacity: 0;
+            width: 300px;
+            background-color: #333;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -150px;
+            font-size: 12px;
+            line-height: 1.4;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+
+        .sample_file_label {
+            font-size: 12px;
+        }
+
+        .submit_button {
+            color: white;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: inline-block;
+            border: 2px solid #444;
+            font-size: 12px;
+            background-color: #3363B7;
+            font-family: sans-serif, Arial;
+        }
+
+        .submit_button:hover {
+            background-color: #99B1DB;
+            cursor: pointer;
+        }
+
+        #seperator {
+            height: 2px;
+            border-width: 0; 
+            color: gray; 
+            background-color: gray;
+        }
+
+        .file_browser {
+            color: black;
+            background-color: #99B1DB;
+            border: 2px dashed black ;
+            padding: 15px 30px;
+            font-size: 10pt;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            width: 25vw;
+        }
+
+        .file_browser:hover {
+            background-color: #3363B7;
+        }
+
+        .add_more_button {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            color: #495057;
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add_more_button:hover {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+        }
+
+        .selected_file_item {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .file_info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .file_name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .file_size {
+            color: #666;
+            font-size: 10px;
+        }
+
+        .remove_file_btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .remove_file_btn:hover {
+            background-color: #c82333;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Open div -- content-wrap -->
+    <div class="content" id="content-wrap">
+
+        <h2>UCR - Zoom Chat Log Analysis (alpha)</h2>
+
+        <p>We know many classes are being run online. Having students participate via chat is an effective way to run an online class. This tool helps instructors gain insight into class behavior by analyzing zoom chat logs.</p>
+        <p><a href="https://docs.google.com/document/u/3/d/e/2PACX-1vT1dWCUXBHsmgN6cGyhd_gy6-3OtwVQBJG_KWKyVUI90QMTR649BKvAGnARp7w7myT_LFvBYnS2CsA6/pub" target="_blank">Need help downloading your zoom chat logs?</a></p>
+        <p>Questions? Email: analysis-support@cs.ucr.edu</p>
+        <p style="font-size: 10px; width: 60%;">NOTE: This is an alpha version with use by invitation only. Please do not circulate this URL without permission. This tool comes with no warrenties, express or implied. <br>
+        Use entirely at your own risk. No chat log files are stored. Created by <a href="https://www.cs.ucr.edu/~jalle010/" target="_blank">Joe Michael Allen,</a> <a href="https://stanleyjzhao.github.io/" target="_blank">Stanley Zhao</a> and <a href="https://www.cs.ucr.edu/~vahid/" target="_blank">Frank Vahid</a> at <a href="https://www.ucr.edu/" target="_blank">UC Riverside</a></p>
+        <hr id='seperator'>
+
+        <!-- If working locally -->
+        <form enctype="multipart/form-data" id="user_form" action="/cgi-bin/zoom_chat_analysis_web_local.py" target="_blank" method="post">
+       
+        <!-- If working live -->
+        <!-- <form enctype="multipart/form-data" id="user_form" action="https://analysis.cs.ucr.edu/zoom_chat_analysis/szhao050/alpha/zoom_chat_analysis_web.py" target="_blank" method="post"> -->
+
+            <input type="radio" name="chat_log" id="user_input" value="user_input" checked>
+            <label for="user_input">Upload Zoom chat log(s):</label>
+            <br>
+            <small style="color: #666; margin-left: 20px;">You can select multiple .txt files to analyze them together</small>
+            <br>
+
+            <input class="file_browser" type="file" id="user_chat_log_file" accept=".txt" multiple>
+            <br>
+            <div id="add_more_files" style="margin-left: 20px; margin-top: 10px;">
+                <button type="button" id="add_more_btn" class="add_more_button">+ Add More Files</button>
+            </div>
+            <br>
+            <div id="selected_files" style="margin-left: 20px; font-size: 12px; color: #666;"></div>
+            <br>
+
+            <input type="radio" name="chat_log" id="sample_1" value="sample_1">
+            <label for="sample_1" class="sample_file_label">Use sample_1.txt (<a href="https://www.cs.ucr.edu/~jalle010/zoom_chat_analysis/sample_files/sample_1.txt" target="_blank">View</a>) (<a href="https://www.cs.ucr.edu/~jalle010/zoom_chat_analysis/sample_files/sample_1.txt" download="sample_1.txt">Download</a>)</label>
+            <br>
+            <br>
+            <hr id='seperator'>
+
+            <h3>Additional options:</h3>
+            <table>
+                <tr>
+                    <td>
+                        <div id="anonymize_user_container">
+                            <input type="checkbox" name="option-anonymize_users" id="anonymize_users" value="anonymize_users" checked>
+                            <label for="anonymize_users">Anonymize users</label><br>
+                        </div>
+                    </td>
+                </tr>1
+                <tr>
+                    <td>
+                        <div data-html="true" class="image" id="participation_points_title" >
+                            <label for="part_points"><b>Participation points parameters:</b></label>
+                        </div>
+                    <td>
+                        <div id="full_points_container">
+                            <label for="full_points">
+                                <span class="tooltip">Full points threshold:
+                                    <span class="tooltip-text">Sets the minimum number of messages each student needs to qualify for full points (100%). Students with fewer messages receive proportional scores.</span>
+                                </span>
+                            </label>
+                            <input type="text" name="full_points_threshold" id="full_points" size="5" value="5">
+                        </div>
+                    </td>
+                    <td>
+                        <div id="spread_penalty_container">
+                            <label for="spread_penalty">
+                                <span class="tooltip">Spread penalty threshold:
+                                    <span class="tooltip-text">The minimum percentage of total class runtime a student's messages need to span to avoid penalty. For example, 0.30 means messages must cover at least 30% of class time.</span>
+                                </span>
+                            </label>
+                            <input type="text" name="spread_penalty_threshold" id="spread_penalty" size="5" value="0.30">
+                        </div>
+                    </td>
+                    <td>
+                        <div id="drop_score_container">
+                            <label for="drop_score">
+                                <span class="tooltip">Drop lowest:
+                                    <span class="tooltip-text">Number of lowest-scoring sessions to exclude from the final participation score calculation. Useful for allowing students to miss some classes without penalty.</span>
+                                </span>
+                            </label>
+                            <input type="text" name="drop_lowest_score" id="drop_score" size="5" value="0">
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <hr id='seperator'>
+
+            <input class="submit_button" type="submit" value="Analyze">
+
+        </form>
+
+    </div>
+    <!-- Close div -- content-wrap -->
+
+    <!-- Open footer -->
+    <footer class="footer" id="footer">
+        <span>Questions: analysis-support@cs.ucr.edu</span><br>
+        <span>&copy; 2021 
+        <a href="https://www.ucr.edu/" target="_blank">University of California, Riverside</a>. ALL RIGHTS RESERVED.</span><br>
+        <span></span>
+
+        <span style="float: right">Last updated: 2022/02/18</span>
+    </footer>
+    <!-- Close footer -->
+
+    <script>
+        // Global file management
+        let selectedFiles = [];
+        let fileIdCounter = 0;
+
+        // Create a hidden form field container for file data
+        function createHiddenFileInputs() {
+            // Remove existing hidden inputs
+            $('.hidden-file-input').remove();
+            
+            // Create new hidden inputs for each selected file
+            selectedFiles.forEach(function(fileData, index) {
+                var hiddenInput = $('<input type="file" class="hidden-file-input" style="display:none;">');
+                hiddenInput.attr('name', 'chat_log_file');
+                
+                // Create a DataTransfer object to hold the file
+                var dataTransfer = new DataTransfer();
+                dataTransfer.items.add(fileData.file);
+                hiddenInput[0].files = dataTransfer.files;
+                
+                $('#user_form').append(hiddenInput);
+            });
+        }
+
+        function addFilesToCollection(newFiles) {
+            for (var i = 0; i < newFiles.length; i++) {
+                var file = newFiles[i];
+                var filename = file.name;
+                var extension = filename.replace(/^.*\./, '').toLowerCase();
+                
+                // Validate file
+                if (extension === filename.toLowerCase()) {
+                    extension = '';
+                }
+                
+                if (extension !== 'txt') {
+                    alert('Invalid file! All files must be .txt format. Skipped: ' + filename);
+                    continue;
+                }
+                
+                if (file.size > 1048576) {
+                    alert('File too large! ' + filename + ' exceeds 1MB limit. Skipped.');
+                    continue;
+                }
+                
+                // Add to collection with unique ID
+                selectedFiles.push({
+                    id: ++fileIdCounter,
+                    file: file,
+                    name: filename,
+                    size: file.size
+                });
+            }
+            
+            updateFileDisplay();
+            createHiddenFileInputs();
+        }
+
+        function removeFile(fileId) {
+            selectedFiles = selectedFiles.filter(function(fileData) {
+                return fileData.id !== fileId;
+            });
+            updateFileDisplay();
+            createHiddenFileInputs();
+        }
+
+        function updateFileDisplay() {
+            var selectedFilesDiv = document.getElementById("selected_files");
+            
+            if (selectedFiles.length === 0) {
+                selectedFilesDiv.innerHTML = "";
+                return;
+            }
+            
+            var fileListHtml = "<strong>Selected files (" + selectedFiles.length + "):</strong><br>";
+            
+            selectedFiles.forEach(function(fileData) {
+                fileListHtml += `
+                    <div class="selected_file_item">
+                        <div class="file_info">
+                            <div class="file_name">${fileData.name}</div>
+                            <div class="file_size">${Math.round(fileData.size / 1024)} KB</div>
+                        </div>
+                        <button type="button" class="remove_file_btn" onclick="removeFile(${fileData.id})" title="Remove file">×</button>
+                    </div>
+                `;
+            });
+            
+            selectedFilesDiv.innerHTML = fileListHtml;
+        }
+
+        // Document ready functions
+        $(document).ready(function(){
+            
+            // Initial file selection
+            $('#user_chat_log_file').on('click touchstart', function(){
+                $('#user_input').prop('checked', true);
+                $('#sample_1').prop('checked', false);
+            });
+
+            $('#user_chat_log_file').change(function(e) {
+                $('#user_input').prop('checked', true);
+                $('#sample_1').prop('checked', false);
+                
+                if (this.files.length > 0) {
+                    addFilesToCollection(this.files);
+                    // Clear the input so same files can be added again
+                    this.value = '';
+                }
+            });
+
+            // Add more files button
+            $('#add_more_btn').click(function() {
+                $('#user_input').prop('checked', true);
+                $('#sample_1').prop('checked', false);
+                $('#user_chat_log_file').click();
+            });
+
+            // Form validation
+            $("#user_form").submit(function(submitEvent) {
+                if (document.getElementById("user_input").checked) {
+                    if (selectedFiles.length === 0) {
+                        alert('Invalid input! No files selected');
+                        submitEvent.preventDefault();
+                        return;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+<!-- FIXME - SEPERATE CSS AND JS FILES -->

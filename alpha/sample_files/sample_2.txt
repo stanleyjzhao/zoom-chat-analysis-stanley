@@ -1,0 +1,374 @@
+15:36:43	user_0: ugh my mom and daughter are arguing. idk if I can do this.
+15:37:14	user_1: if you are having other issues/circumstances, message me via piazza and we can see what we can do to help out
+15:37:20	user_0: ty
+15:37:28	user_1: Sure thing
+15:46:11	user_2: That one was tough
+15:46:28	user_1: Was it? Hopefully not too bad!
+15:46:45	user_2: statistics indicate that it is indeed bad :)
+15:46:53	user_3: hahah
+15:47:01	user_3: sadly, yes
+15:47:08	user_1: We still have a few minutes :) y'all got this!
+15:47:09	user_4: it is hard
+15:47:33	user_5: are we having another quiz at the end of class again?
+15:47:58	user_1: There may be another, yes.
+15:48:07	user_5: alrighty!
+15:50:43	user_6: hello professor
+15:50:53	user_7: That one was the hardest one for me so far
+15:50:56	user_8: Hi!
+15:51:18	user_8: yes we’ll do another quiz question at the end.
+15:51:29	user_8: More opportunities for you to do well!
+15:51:37	user_5: yessir!
+15:52:06	user_9: will our project gonna due on Tuesday?
+15:52:06	user_6: thank you for that extra credit
+15:52:18	user_10: finaly got the quiz
+15:52:23	user_1: Nice!
+15:53:38	user_3: familiar
+15:54:01	user_6: yea
+15:54:58	user_6: woahh
+15:55:22	user_2: ah yes, the terminal emulator
+15:56:01	user_6: that looks cool I like that
+15:56:33	user_7: 52
+15:56:33	user_11: 52
+15:56:33	user_3: 52
+15:56:35	user_12: 52
+15:56:35	user_13: 52
+15:56:35	user_14: 52
+15:56:35	user_15: 52
+15:56:35	user_16: 52
+15:56:37	user_17: 52
+15:56:38	user_6: 52
+15:56:38	user_18: 52
+15:56:39	user_19: 52 +jokers
+15:56:39	user_20: 52\
+15:56:41	user_21: 52
+15:56:41	user_22: 52
+15:56:42	user_17: without jokers
+15:56:47	user_19: 52\n
+15:57:58	user_19: 1-12
+15:58:05	user_19: 1-13?
+15:58:11	user_6: will 0 be a thing in the vector
+15:58:18	user_23: 13
+15:59:06	user_14: 0
+15:59:08	user_15: 0
+15:59:08	user_6: + 1?
+15:59:08	user_24: i + 1
+15:59:17	user_23: i
+15:59:18	user_12: 1 for ace of spades?
+15:59:19	user_6: i + 1 
+15:59:19	user_25: not sure
+15:59:21	user_26: I+1
+15:59:23	user_4: idk
+15:59:25	user_27: I + 1
+15:59:26	user_28:  not sure
+15:59:27	user_29: i + 1
+15:59:28	user_11: I+1
+15:59:29	user_30: i+1
+15:59:29	user_22: I + 1
+15:59:32	user_31: i + 1
+15:59:32	user_20: I+1
+15:59:34	user_32: i+1
+15:59:34	user_21: i+1
+16:02:42	user_6: Name
+16:03:02	user_27: card type?
+16:03:15	user_26: suite?
+16:03:17	user_13: isnt it a suit
+16:03:18	user_15: CardCombo?
+16:03:41	user_6: Name seems to b more straightforward
+16:04:18	user_26: the proper term is suit I think
+16:04:20	user_6: no lets make a function
+16:04:47	user_10: couldn't you make a function to say what suit it is and another that names the card?
+16:06:08	user_1: you certainly can!
+16:07:31	user_33: can we get that code in a student doc
+16:07:35	user_33: tyty
+16:07:47	user_0: I didn't understand what to_stringnum does
+16:07:54	user_0: or whatever it said
+16:08:01	user_10: it turns the number into the asci value?
+16:08:13	user_0: oh ok so it's changing the variable type
+16:08:15	user_1: int 5 -> "5"
+16:08:18	user_15: Ohhhh
+16:08:18	user_6: i can feel rand() coming
+16:08:19	user_0: ok ty
+16:08:45	user_34: void
+16:08:51	user_6: void
+16:08:53	user_33: should it be void?
+16:08:57	user_6: vector<int>&?
+16:08:59	user_13: &
+16:08:59	user_14: &
+16:09:02	user_26: &
+16:09:12	user_6: noice
+16:09:24	user_6: swapvalue?
+16:09:45	user_6: :v its a lab
+16:09:49	user_3: temp variable?
+16:09:50	user_12: We had like a bubble sort one??
+16:10:25	user_6: tmp
+16:10:55	user_26: oof
+16:11:04	user_6: i cant see
+16:11:07	user_26: not push_back?
+16:11:10	user_24: print the deck after you shuffle?
+16:11:12	user_12: did you cout?
+16:11:13	user_26: idk
+16:11:14	user_26: ;-;
+16:11:16	user_12: In the function
+16:11:20	user_6: too many num in cout
+16:11:21	user_23: idk
+16:11:23	user_30: not sure
+16:11:24	user_25: idk
+16:11:29	user_35: Not sure
+16:11:31	user_26: Print deck before
+16:11:33	user_36: shuffle first 
+16:11:33	user_26: shuffle
+16:11:35	user_36: then print?
+16:11:39	user_28: oh
+16:11:40	user_37: print deck
+16:11:41	user_6: ooh shuffle first
+16:11:47	user_37: only one print
+16:13:00	user_6: yes
+16:13:00	user_13: yes
+16:13:03	user_4: yes
+16:13:04	user_3: mostly
+16:13:04	user_23: yes
+16:13:05	user_12: yes :)
+16:13:05	user_25: yes
+16:13:05	user_24: yes
+16:13:06	user_35: yes
+16:13:06	user_21: yes
+16:13:06	user_38: yes
+16:13:07	user_39: yup
+16:13:07	user_18: yes
+16:13:08	user_28: yes
+16:13:08	user_40: yup
+16:13:09	user_17: yes
+16:13:09	user_41: yes
+16:13:10	user_42: Pretty good
+16:13:10	user_31: yes
+16:13:10	user_43: yes
+16:13:10	user_44: yes
+16:13:11	user_32: yes
+16:13:57	user_6: 0 - 51?
+16:13:58	user_26: 0 51
+16:13:59	user_13: 0 51
+16:13:59	user_45: 0 and 51
+16:14:00	user_12: 0-51
+16:14:01	user_35: 0 51
+16:14:02	user_24: 0 51
+16:14:02	user_46: 1 and 52
+16:14:04	user_38: 0 - 51
+16:14:09	user_28: 0 - 51
+16:14:10	user_27: 0-51
+16:14:10	user_12: Or 1-52
+16:14:10	user_23: 0-51
+16:14:11	user_44: 0 -51
+16:14:12	user_42: 0 - 51
+16:14:12	user_47: 0-51
+16:14:13	user_18: 0- 51
+16:14:14	user_4: 0 - 51
+16:14:15	user_41: 0 -51
+16:14:30	user_12: randNum
+16:14:33	user_26: randNum
+16:14:34	user_15: randNum
+16:14:36	user_7: randNum
+16:14:37	user_28: randNum
+16:14:37	user_35: randNum
+16:14:39	user_46: rand(
+16:14:41	user_3: I forgot how to do it by hand
+16:14:43	user_5: rand() % 52
+16:14:52	user_12: OH i think that’s for coral oops
+16:14:53	user_27: rand() % 52
+16:14:54	user_18: rand() % 52
+16:14:54	user_37: rand()
+16:14:56	user_15: Oh, oops.
+16:14:59	user_6: i knew it started as rand()
+16:15:00	user_26: rand()%52
+16:15:02	user_11: rand() % 52
+16:15:31	user_26: don't you need a seed too?
+16:15:47	user_6: seed with time
+16:15:58	user_26: wut?
+16:16:37	user_33: lol
+16:16:48	user_6: it was the same hahaha
+16:17:33	user_33: loop?
+16:17:33	user_45: do it 1000 more times
+16:17:34	user_26: vectors?
+16:17:35	user_24: for loop?
+16:17:38	user_26: loop?
+16:17:48	user_6: definitely loop
+16:18:11	user_26: LEEETTTSSS GGGOOO
+16:18:15	user_6: *outputs the same*
+16:18:18	user_6: hahhahah
+16:18:26	user_1: Wouldn't that be amazing XD
+16:18:38	user_0: shuffle it enough times so the first order of shuffle exactly matches the last
+16:18:43	user_0: :)
+16:18:44	user_6: shuffled it so many times it went back to the original
+16:18:52	user_0: lol alyina!!
+16:18:55	user_33: insane
+16:19:02	user_3: that was quick
+16:19:20	user_6: i had high hopes xD
+16:20:29	user_14: let's create a poker program lol
+16:20:49	user_1: and then make it a website -- custom project done ;)
+16:20:57	user_14: HAHA good one!!
+16:21:26	user_33: i think my porject plan is revealed
+16:21:28	user_15: Blackjack!
+16:21:38	user_14: VEGAS here we come!!
+16:22:03	user_6: no need to go to Vegas 
+16:22:12	user_6: this is what quarantine does to us
+16:22:22	user_6: we make our own game xD
+16:23:14	user_1: There you go @Alyina! and @Andrew! haha
+16:24:20	user_4: deck.at(0)? 
+16:24:24	user_15: topCard
+16:24:39	user_23: deck.at(1)
+16:24:41	user_11: Deck.at(1)
+16:24:42	user_12: Can you scroll down real quick?
+16:24:42	user_24: deckCards.at(0)
+16:24:43	user_28: deckCards.at(0)?
+16:24:44	user_33: deck,at(0)
+16:24:46	user_26: deck.at(0)
+16:24:47	user_15: deckCards.at(0)
+16:24:48	user_12: deckCards.at(0)
+16:24:48	user_42: deckCards.at(0)?
+16:24:49	user_30: .at(0)
+16:24:51	user_6: dec.at(0)
+16:24:51	user_48: deck.at(0)
+16:24:52	user_33: deckCards.at(0)
+16:24:52	user_44: deck.at(0)
+16:24:56	user_18: deckCards.at(0)
+16:24:56	user_35: Deck.at(0)
+16:24:57	user_21: .at(0)
+16:24:58	user_3: deckCards.at(0)
+16:24:59	user_25: deck.at(0)
+16:25:03	user_41: .at(0)
+16:25:39	user_6: trying to look
+16:25:42	user_49: vector<int>& ?
+16:25:43	user_23: &
+16:25:49	user_6: ah
+16:26:24	user_6: u can reverse then pop back
+16:26:59	user_1: that is another clever technique for sure!
+16:32:55	user_6: :0
+16:33:27	user_3: yup
+16:33:27	user_26: I did
+16:33:28	user_7: I did
+16:33:29	user_25: ay
+16:33:29	user_42: Me!
+16:33:29	user_5: me
+16:33:30	user_48: mee
+16:33:30	user_27: me
+16:33:30	user_50: me
+16:33:30	user_51: me
+16:33:30	user_52: I have
+16:33:30	user_28: me
+16:33:31	user_53: just the idea
+16:33:32	user_36: yes
+16:33:32	user_44: me
+16:33:32	user_54: me
+16:33:32	user_55: me
+16:33:32	user_56: i have
+16:33:33	user_13: me
+16:33:33	user_22: i did 
+16:33:36	user_9: the custom project is due on tuesday?
+16:33:37	user_26: I did
+16:33:37	user_27: yup
+16:33:38	user_6: not yet
+16:33:38	user_57: Is there a penalty for going over 100 lines?
+16:33:38	user_55: no
+16:33:38	user_13: me
+16:33:39	user_7: I think I did
+16:33:40	user_5: me!
+16:33:40	user_23: nope
+16:33:41	user_42: Close!
+16:33:41	user_19: I figured out the idea and started writing it out
+16:33:42	user_11: A small idea in the works-
+16:33:42	user_30: no
+16:33:44	user_29: I did
+16:33:46	user_3: Im fine tuning it
+16:33:46	user_29: npt
+16:33:46	user_41: not yet
+16:33:47	user_12: I came up with an idea, but barely started :((
+16:33:51	user_5: i'm looking for feedback on it though hehe
+16:33:55	user_46: Waiting for the lab time to start
+16:34:10	user_9: could u tell us the due day as well?
+16:34:12	user_6: can that b extra credit haha
+16:34:17	user_6: oh ok
+16:34:27	user_14: lab is optional?
+16:34:31	user_49: could you extend the deadline?
+16:34:41	user_26: can we have I looked over too?
+16:34:42	user_9: I have 3 finals on tuesday?
+16:34:46	user_26: Oof
+16:34:47	user_15: Extra credit is also due next Tuesday?
+16:34:49	user_0: wait what week are we in
+16:34:50	user_53: I have 4 haha
+16:34:52	user_6: do we have to do the Additional Material
+16:34:53	user_26: 10
+16:34:54	user_26: lol
+16:34:58	user_34: I cant seem to find the exact instructions for the project anywhere, can someone help 
+16:35:02	user_0: ok so what's being moved to week ten? im confused
+16:35:05	user_53: on zybooks
+16:35:09	user_27: do we have to include the <!DOCTYPE html> in our html code
+16:35:11	user_53: @carter
+16:35:19	user_3: Could we email one of you our Final code before its due date to see what our grade for the project may be?
+16:35:30	user_26: ^^
+16:35:36	user_7: If it runs on the zybooks html loader is that fine
+16:35:37	user_26: ;-;
+16:36:05	user_3: Aww, my can't be 1 line?
+16:36:21	user_7: If its over 100 lines is that fine
+16:36:33	user_0: what deadline was being pushed back? I missed it
+16:36:52	user_0: oh ok
+16:37:06	user_0: ohhhh ok
+16:37:10	user_14: so we still have lab due tonight at 9?
+16:37:21	user_6: custom project due next Tuesday right
+16:37:21	user_15: The Extra credit is also due next Tuesday, right?
+16:37:47	user_0: dr vahid, will you make another video in relation to current events?
+16:37:56	user_29: i forget, but did you guys mention what we're doing next week?
+16:38:00	user_6: its so chaotic
+16:38:11	user_26: share links, donate
+16:38:33	user_9: i hope everything is over- I am so sadddd
+16:38:36	user_19: I can't wait to watch the 2020 movie
+16:38:39	user_0: I'm 36 and old enough to remember a lot of things, but it's hasnt' been like this as long as ive been alive
+16:38:58	user_10: furgeson
+16:39:11	user_26: ^^
+16:39:12	user_0: yup. my aunt lived out there. my mom would have us lay in the backseat and throw blankets on us
+16:39:28	user_0: we've never been shut down like this before. not in the past 36 years
+16:39:31	user_26: It was bound to happen ;-;
+16:39:54	user_3: Was that the Q word? oh no
+16:40:09	user_15: Just redo it?
+16:40:21	user_20: Can you link it here
+16:40:32	user_8: <url>
+16:41:06	user_26: I'm having issues with connection
+16:41:42	user_49: ^
+16:41:45	user_1: keep trying and if you continue to have issues, just ping me on Piazza
+16:41:49	user_10: once we finish we good to go?
+16:41:57	user_1: You'll have a bit of time to finish up
+16:42:06	user_8: Yup, you can leave when you are finished.
+16:42:11	user_10: alright thank you
+16:42:31	user_6: we just redo all of 7.3.1 right
+16:42:48	user_6: ok thank you im finished
+16:42:50	user_19: my thing keeps loading
+16:42:52	user_6: cya tomorrow
+16:42:56	user_7: Thank you!
+16:42:56	user_43: thank you guys
+16:42:57	user_12: If we mess up one, do we need to start over?
+16:43:08	user_19: like for over a minute just loading
+16:43:10	user_8: No. Just redo that level.
+16:43:17	user_4: there are going to be some quizzes tomorrow during lab correct? 
+16:43:20	user_8: You can try as many times as needed on each level.
+16:43:46	user_15: Are we all done?
+16:44:03	user_1: yes, I will make an annoucncment after class
+16:44:03	user_8: Yup. After you finish all levels of 7.3.1 again, you can leave!
+16:44:17	user_19: level three wont load through all the way for me
+16:44:22	user_15: Okay, thank you! Have great day everyone! Stay safe!!!
+16:44:29	user_19: I refreshed and had to redo 1 and 2
+16:44:42	user_19: but when I put 3 again it keeps spinning
+16:45:29	user_27: I have a quick question about the custom project
+16:45:52	user_27: How many inputs would you say is a good amount to submit?
+16:46:12	user_33: maybe a page lag, refreshing will fix it
+16:46:58	user_1: I would say as many as needed to fully test your program. We typically have around 5/6 test cases per lab, so for a custom project I would say between 10-15 maybe? Even if the test cases are similar, just enough to make sure we  can test your program correctly
+16:47:36	user_27: okay, thank you
+16:47:42	user_1: No problem!
+16:47:52	user_27: do yo want us to put the expected outputs to 
+16:48:04	user_1: I would say that would be helpful :)
+16:48:15	user_27: okay cool
+16:48:32	user_1: Great! Looking forward to seeing what you came up with!
+16:49:56	user_58: I have finished but do you have a way to see that it was re done?
+16:50:36	user_1: I would have to run the report... I am sure you are fine, if not, then let me know when I put these grades up!
+16:50:54	user_58: okay cool
+16:51:04	user_14: no
+16:51:06	user_59: nope
+16:51:13	user_60: no
+16:51:39	user_58: bye
